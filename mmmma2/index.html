@@ -95,6 +95,13 @@ body.view .edit-only{display:none!important}
 @keyframes popIn{from{opacity:0;transform:translateY(-10px) scale(.96)}}
 @keyframes popOut{to{opacity:0;transform:translateY(-10px) scale(.96)}}
 .pkt{display:flex;align-items:center;gap:10px;margin:8px 0 4px}
+.pub{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:12px;padding-top:12px;border-top:1px solid var(--sand)}
+.pub a{color:var(--mute);font-weight:700}
+.pub #pubSt{flex-basis:100%;color:var(--mute)}
+.pub #pubSt.run{color:var(--navy);font-weight:700}
+.pub #pubSt.err{color:#9a5208;font-weight:700}
+.owner-only{display:none!important}
+body.owner .owner-only{display:flex!important}
 .pkt b{font:800 20px/1.1 Manrope;letter-spacing:-.02em}
 /* Mapa */
 .mgrid{display:grid;grid-template-columns:270px minmax(0,1fr) 360px;gap:14px;align-items:start}
@@ -285,7 +292,7 @@ body.view .edit-only{display:none!important}
 <main class="gut">
   <section id="t-3d">
     <div class="tile three" id="three">
-      <div class="fl tl glass pop" id="pProg"><div class="ph"><span id="p3n">0/42 posições atribuídas</span><button class="ib" data-min aria-label="Minimizar">–</button></div><div class="pb"><div><div class="prog" style="margin:10px 0 8px"><i id="p3p" style="width:0"></i></div><div class="muted sm" id="p3s"></div><div class="muted sm" style="margin-top:4px">Clique numa peça para ver a marca e a medida do adesivo.</div></div></div></div>
+      <div class="fl tl glass pop" id="pProg"><div class="ph"><span id="p3n">0/42 posições atribuídas</span><button class="ib" data-min aria-label="Minimizar">–</button></div><div class="pb"><div><div class="prog" style="margin:10px 0 8px"><i id="p3p" style="width:0"></i></div><div class="muted sm" id="p3s"></div><div class="muted sm" style="margin-top:4px">Clique numa peça para ver a marca e a medida do adesivo.</div><div class="pub owner-only" id="pubBox"><button class="btn pri sm" id="pubBtn">Atualizar link público</button><a class="sm" href="https://pamplona-cyber.github.io/octagon/" target="_blank" rel="noopener">Abrir link</a><div class="sm" id="pubSt" role="status"></div></div></div></div></div>
       <div class="fl tr glass" id="tg3"><button id="tNet" class="on">Telas</button><button id="tPad" class="on">Estofados</button><button id="tCode" class="edit-only">Códigos</button></div>
       <div class="fl pk glass pop gone" id="pick"><div class="ph"><span id="pkK">Peça</span><button class="ib" data-min aria-label="Minimizar">–</button><button class="ib" data-x aria-label="Fechar">×</button></div><div class="pb"><div id="pkB"></div></div></div>
       <div class="fl bc glass" id="views"><button data-v="persp" class="on">Perspectiva</button><button data-v="top">Topo</button><button data-v="front">Frente</button><button data-v="inside">Dentro</button><button data-v="walk">Passarela</button></div>
@@ -408,7 +415,9 @@ function pickEvent(){const ids=Object.keys(S.events).sort((a,b)=>(S.events[b].cr
 (async()=>{await null;if(ST){S.owner=false;S.brands=ST.brands||{};S.events={};if(okEid(ST.eid)){S.events[ST.eid]=ST.event||{};S.eid=ST.eid}S.slots=ST.slots||{};setStat('Somente visualização',true);applyMode();renderAll();return}
  const C=window.claude;let db=null;try{db=C?await C.use('db'):null}catch(e){}
  if(!db){LOCAL=true;S.owner=!VIEWLINK;S.events={local:{name:'Evento local (sem salvar)',brands:[],lonaRot:180,created:1}};S.eid=S.eid||'local';setStat('Modo local, sem salvar',false);applyMode();renderAll();return}
- S.db=db;try{const u=await C.use('user');S.owner=u?!!((await u.canEdit())||(await u.isOwner())):false}catch(e){S.owner=false}
+ S.db=db;try{const u=await C.use('user');S.isOwner=u?!!(await u.isOwner()):false;S.owner=u?!!((await u.canEdit())||S.isOwner):false}catch(e){S.owner=false}
+ document.body.classList.toggle('owner',!!S.isOwner&&!VIEWLINK);
+ if(S.isOwner&&!VIEWLINK)db.doc('publish/status').onSnapshot(d=>{S.pub=d.exists?d.data():{};renderPub()},()=>{});
  applyMode();route();let first=true;const tm=setTimeout(()=>setStat('Dados ainda não carregaram',false),10000);
  db.collection('brands').onSnapshot(s=>{S.brands={};s.docs.forEach(d=>S.brands[d.id]=d.data());changed()},()=>{});
  db.collection('events').onSnapshot(s=>{S.events={};s.docs.forEach(d=>{if(okEid(d.id))S.events[d.id]=d.data()});const before=S.eid;pickEvent();
@@ -807,6 +816,31 @@ function renderDims(){drawMain();drawMod();drawEl();renderTable();renderDet(fals
 $('units').addEventListener('click',e=>{const b=e.target.closest('[data-u]');if(!b)return;U=b.dataset.u;$('units').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));drawMain();drawMod();drawEl();renderTable();renderDet(true)});
 $('dviews').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;DV=b.dataset.v;$('dviews').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));drawMain(true);renderDet(false)});
 
+
+// ================= atualizar link público =================
+// O botão dispara uma tarefa agendada na conta do dono (Claude Code Remote → fire_trigger).
+// Essa tarefa exporta os dados (sem contrato), gera o site e publica no GitHub Pages.
+const TRIG='trig_01LQgKzF4eZV99A9jhNUdBhs';
+const hhmm=t=>{const d=new Date(t);return d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})+' às '+d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})};
+function renderPub(msg,cls){const el=$('pubSt');if(!el)return;if(msg){el.textContent=msg;el.className=cls||'';return}
+ const p=S.pub||{},req=+p.requestedAt||0,pub=+p.publishedAt||0;
+ if(req>pub&&Date.now()-req<20*60000){el.textContent=`Atualizando… pedido ${hhmm(req)}. Leva uns 2 a 5 minutos.`;el.className='run';$('pubBtn').disabled=true;return}
+ $('pubBtn').disabled=false;
+ if(!pub){el.textContent='O link público ainda não foi atualizado por aqui.';el.className='';return}
+ el.textContent=p.ok===false?`A última atualização falhou (${hhmm(pub)}): ${clip(p.error||'erro',120)}`:`Última atualização: ${hhmm(pub)}`;el.className=p.ok===false?'err':''}
+$('pubBtn').addEventListener('click',async()=>{const b=$('pubBtn');b.disabled=true;renderPub('Pedindo a atualização…','run');
+ let mcp=null;try{mcp=await window.claude?.use?.('mcp')}catch(e){}
+ if(!mcp){renderPub('Este navegador não consegue disparar a atualização. Abra o app pelo claude.ai.','err');b.disabled=false;return}
+ try{await mcp.callTool('Claude Code Remote','fire_trigger',{trigger_id:TRIG});
+  try{await S.db.doc('publish/status').set({...(S.pub||{}),requestedAt:Date.now()})}catch(e){}
+  renderPub(`Atualizando… pedido ${hhmm(Date.now())}. Leva uns 2 a 5 minutos.`,'run')}
+ catch(e){const c=e&&e.code;b.disabled=false;
+  renderPub(c==='approval_required'||c==='not_in_manifest'?'É preciso permitir: clique de novo e aceite quando o Claude pedir acesso ao Claude Code Remote.':
+   c==='server_not_connected'||c==='needs_reauth'?'Conecte o Claude Code Remote em claude.ai › Configurações › Conectores e tente de novo.':
+   c==='tool_error'?'A tarefa de atualização não foi encontrada ou recusou o pedido. Me avise no chat.':
+   c==='server_unavailable'?'O serviço não respondeu. A atualização pode ter começado; confira em alguns minutos antes de clicar de novo.':
+   `Não foi possível atualizar agora (${clip(c||'erro',40)}).`,'err')}});
+setInterval(()=>{if(S.pub)renderPub()},30000);
 
 // ================= abas =================
 const TABS=['3d','mapa','patrocinadores','dimensoes'];let tab='3d';

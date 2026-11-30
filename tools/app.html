@@ -821,11 +821,11 @@ $('dviews').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if
 // ================= atualizar link público =================
 // O botão dispara uma tarefa agendada na conta do dono (Claude Code Remote → fire_trigger).
 // Essa tarefa exporta os dados (sem contrato), gera o site e publica no GitHub Pages.
-const TRIG='trig_012tH82ePkBNvC1f93K1hHSy';
+const TRIG='trig_01LQgKzF4eZV99A9jhNUdBhs';
 const hhmm=t=>{const d=new Date(t);return d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})+' às '+d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})};
 function renderPub(msg,cls){const el=$('pubSt');if(!el)return;if(msg){el.textContent=msg;el.className=cls||'';return}
  const p=S.pub||{},req=+p.requestedAt||0,pub=+p.publishedAt||0;
- if(req>pub&&Date.now()-req<20*60000){el.textContent=`Atualizando… pedido ${hhmm(req)}. Leva uns 5 minutos.`;el.className='run';$('pubBtn').disabled=true;return}
+ if(req>pub&&Date.now()-req<20*60000){el.textContent=`Atualizando… pedido ${hhmm(req)}. Leva uns 2 a 5 minutos.`;el.className='run';$('pubBtn').disabled=true;return}
  $('pubBtn').disabled=false;
  if(!pub){el.textContent='O link público ainda não foi atualizado por aqui.';el.className='';return}
  el.textContent=p.ok===false?`A última atualização falhou (${hhmm(pub)}): ${clip(p.error||'erro',120)}`:`Última atualização: ${hhmm(pub)}`;el.className=p.ok===false?'err':''}
@@ -834,7 +834,7 @@ $('pubBtn').addEventListener('click',async()=>{const b=$('pubBtn');b.disabled=tr
  if(!mcp){renderPub('Este navegador não consegue disparar a atualização. Abra o app pelo claude.ai.','err');b.disabled=false;return}
  try{await mcp.callTool('Claude Code Remote','fire_trigger',{trigger_id:TRIG});
   try{await S.db.doc('publish/status').set({...(S.pub||{}),requestedAt:Date.now()})}catch(e){}
-  renderPub(`Atualizando… pedido ${hhmm(Date.now())}. Leva uns 5 minutos.`,'run')}
+  renderPub(`Atualizando… pedido ${hhmm(Date.now())}. Leva uns 2 a 5 minutos.`,'run')}
  catch(e){const c=e&&e.code;b.disabled=false;
   renderPub(c==='approval_required'||c==='not_in_manifest'?'É preciso permitir: clique de novo e aceite quando o Claude pedir acesso ao Claude Code Remote.':
    c==='server_not_connected'||c==='needs_reauth'?'Conecte o Claude Code Remote em claude.ai › Configurações › Conectores e tente de novo.':
