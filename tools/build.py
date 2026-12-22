@@ -83,7 +83,7 @@ for eid, ev in events.items():
     elib = {}
     oid = ev.get('octo') or 'octo-cagetech-720'
     if isinstance(lib.get(oid), dict) and lib[oid].get('kind') == 'octo':
-        elib[oid] = {k: lib[oid].get(k) for k in ('kind', 'name', 'ponta', 'area', 'aresta', 'h', 'colH', 'colW', 'created')}
+        elib[oid] = {k: lib[oid].get(k) for k in ('kind', 'name', 'ponta', 'area', 'aresta', 'h', 'colH', 'colW', 'walk', 'created')}
     a, v = arena_of(eid)
     if v:
         elib[a] = {k: v.get(k) for k in ('kind', 'name', 'img', 'wpx', 'hpx', 'mpp', 'cal', 'created')}

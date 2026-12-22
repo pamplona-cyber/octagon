@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>Acesso 16 · Octógono</title><style>body{margin:0}[hidden]{display:none!important}</style><script>window.__STATIC__={"eid": "acesso-16", "event": {"name": "Acesso 16", "date": "", "local": "", "lona": null, "lonaRot": 180, "brands": [], "lonaMap": {}, "status": "planejando", "octo": "octo-octogono-9-54-m"}, "slots": {}, "brands": {}, "files": {}, "x": {}, "lib": {"octo-octogono-9-54-m": {"kind": "octo", "name": "Octógono 9,54 m", "ponta": 9.54, "area": 7, "aresta": 3.68, "h": 1.0, "colH": 1.95, "colW": 0.28, "created": 1798000000000}}};</script></head><body><meta name="claude:search" content="Ferramenta de projetos de eventos de MMA: página inicial com a lista de projetos por status e data, criação de projetos e biblioteca de octógonos. Cada projeto abre um octógono em 3D com patrocinadores nas lonas, colunas, traves e passarela, e as medidas técnicas. Tema claro grafite com vermelho.">
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>Acesso 16 · Octógono</title><style>body{margin:0}[hidden]{display:none!important}</style><script>window.__STATIC__={"eid": "acesso-16", "event": {"name": "Acesso 16", "date": "", "local": "", "lona": null, "lonaRot": 180, "brands": [], "lonaMap": {}, "status": "planejando", "octo": "octo-octogono-9-54-m"}, "slots": {}, "brands": {}, "files": {}, "x": {}, "lib": {"octo-octogono-9-54-m": {"kind": "octo", "name": "Octógono 9,54 m", "ponta": 9.54, "area": 7, "aresta": 3.649, "h": 1.0, "colH": 1.95, "colW": 0.28, "walk": "carpete", "created": 1798000000000}}};</script></head><body><meta name="claude:search" content="Ferramenta de projetos de eventos de MMA: página inicial com a lista de projetos por status e data, criação de projetos e biblioteca de octógonos. Cada projeto abre um octógono em 3D com patrocinadores nas lonas, colunas, traves e passarela, e as medidas técnicas. Tema claro grafite com vermelho.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="referrer" content="no-referrer">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -523,7 +523,7 @@ table.stk{width:100%;border-collapse:collapse;font-size:14px;margin-top:18px}
       <div class="dhead"><div><h2>Dimensões</h2><p>Todas as medidas aparecem no desenho. Passe o mouse numa linha para destacar e clique duas vezes numa área para ver o detalhe.</p><p class="sm onote" id="dNote" hidden></p></div><div class="seg" id="units"><button data-u="m" class="on">Metros</button><button data-u="ft">Pés</button></div></div>
       <div style="display:grid;gap:14px">
         <div class="tile"><div class="th"><div><h2 id="dvT">Vista de cima</h2><p id="dvP"></p></div><div class="seg" id="dviews"><button data-v="top" class="on">Topo</button><button data-v="front">Frente</button><button data-v="inside">Dentro</button><button data-v="walk">Passarela</button></div></div><div class="dv" id="dMain"></div></div>
-        <div class="tile"><div class="th"><div><h2>Detalhe do módulo</h2><p>Perfis de 5 cm, grades vazadas e madeiras (desenho da Cagetech)</p></div></div><div class="dv" id="dMod"></div></div>
+        <div class="tile"><div class="th"><div><h2>Detalhe do módulo</h2><p id="dModP">Perfis de 5 cm, grades vazadas e madeiras (desenho da Cagetech)</p></div></div><div class="dv" id="dMod"></div></div>
         <div class="tile"><div class="th"><div><h2>Elevação de uma face</h2><p>Tablado, colunas, trave e tela</p></div></div><div class="dv" id="dEl"></div></div>
       </div>
       <div class="tile det" id="det"></div>
@@ -571,6 +571,7 @@ table.stk{width:100%;border-collapse:collapse;font-size:14px;margin-top:18px}
   <label for="oN">Nome</label><input id="oN" maxlength="60" placeholder="ex.: Octógono 9,54 m" autocomplete="off">
   <div class="g3"><div><label for="oP">Ponta a ponta</label><input id="oP" type="number" inputmode="decimal" step="0.001" min="2" max="30"></div><div><label for="oA">Área de luta</label><input id="oA" type="number" inputmode="decimal" step="0.001" min="2" max="30"></div><div><label for="oE">Aresta externa</label><input id="oE" type="number" inputmode="decimal" step="0.001" min="1" max="15"></div></div>
   <div class="g3"><div><label for="oH">Altura do tablado</label><input id="oH" type="number" inputmode="decimal" step="0.01" min="0" max="3"></div><div><label for="oCH">Corner · altura</label><input id="oCH" type="number" inputmode="decimal" step="0.01" min="0" max="5"></div><div><label for="oCW">Corner · largura</label><input id="oCW" type="number" inputmode="decimal" step="0.01" min="0" max="2"></div></div>
+  <label for="oW">Passarela</label><select id="oW"><option value="modulo">Módulos com perfis, grade e madeira (padrão Cagetech)</option><option value="carpete">Toda coberta de carpete preto, sem grade</option></select>
   <div class="chk" id="oChk" role="status"></div>
   <div class="row"><button class="btn pri" type="submit" id="oSv">Salvar octógono</button><button class="btn" type="button" id="oDel" hidden>Excluir</button></div>
   <p class="muted sm" id="oMsg" role="status" style="min-height:20px;margin:10px 0 0"></p>
@@ -614,6 +615,7 @@ const hw=r=>r*Tn,PF=.05,SO=.05/CO;
 // medidas do octógono do projeto (setGeo recalcula a partir da biblioteca); valores iniciais = Cagetech 7,20 m
 let FO=7.2,FI=5.9,R0=2.95,R1=3.6,WK=.65,H0=.7,HC=1.6,CW=.22,DT=.22,YTOP=2.52,TL=2.45,TLS=2.4,CSW=.2,CSH=1.56,MK=1,SC=92,GEOK='-';
 const panel=(k,r0,r1,s)=>[pt(k,r0,s*.025),pt(k,r0,s*(hw(r0)-SO)),pt(k,r1,s*(hw(r1)-SO)),pt(k,r1,s*.025)];
+let CARP=false;const WP=(k,s)=>CARP?panel(k,R0+PF,R1-PF,s):panel(k,R0+.29,R1-PF,s);
 let CPpos=mid(P(FI,0),P(FI,1),1-1/(FI*Tn));
 const p2=n=>String(n).padStart(2,'0');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -766,10 +768,10 @@ const mapEl=$('map'),toS=p=>[500+p[0]*SC,500-p[1]*SC],pct=p=>{const q=toS(p);ret
 const poly=(pts,a)=>`<polygon points="${pts.map(p=>toS(p).map(v=>v.toFixed(1)).join(',')).join(' ')}" ${a}/>`;
 function renderMap(){const G=S.grp,cls=code=>`s${inG(POSBY[code],G)?'':' out'}`,oc=F=>[0,1,2,3,4,5,6,7].map(k=>P(F,k));
  let s=`<svg viewBox="0 0 1000 1000" aria-hidden="true"><defs><pattern id="hz" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#D3D3CE"/><rect width="3" height="8" fill="#B8B8B2"/></pattern><clipPath id="lc">${poly(oc(FI),'')}</clipPath></defs>`;
- s+=poly(oc(FO),'fill="#DEDED9"');
+ s+=poly(oc(FO),`fill="${CARP?'#3A3C40':'#DEDED9'}"`);
  for(let k=0;k<8;k++)['A','B'].forEach((L,i)=>{const sg=i?1:-1,code=`M${p2(k+1)}-M${L}`,b=brandOf(code),on=S.sel===code;
-  s+=poly(panel(k,R0+PF,R0+PF+.19,sg),'fill="url(#hz)"');
-  const wp=panel(k,R0+.29,R1-PF,sg);s+=poly(wp,`class="${cls(code)}" fill="${on?'#D42C27':b?'#17191D':'#FFFFFF'}" stroke="${on?'#D42C27':b?'#17191D':'#B8B8B2'}" stroke-width="3" ${b||on?'':'stroke-dasharray="7 5"'} data-code="${code}" style="cursor:pointer"`);
+  if(!CARP)s+=poly(panel(k,R0+PF,R0+PF+.19,sg),'fill="url(#hz)"');
+  const wp=WP(k,sg);s+=poly(wp,`class="${cls(code)}" fill="${on?'#D42C27':b?'#17191D':'#FFFFFF'}" stroke="${on?'#D42C27':b?'#17191D':'#B8B8B2'}" stroke-width="3" ${b||on?'':'stroke-dasharray="7 5"'} data-code="${code}" style="cursor:pointer"`);
   const c=mid(mid(wp[0],wp[2]),mid(wp[1],wp[3])),q=toS(c),n=faceN(k);let a=-(Math.atan2(n[1],n[0])*180/Math.PI-90);if(a>90)a-=180;if(a<-90)a+=180;
   s+=`<text class="wl ${cls(code)}" x="${q[0].toFixed(1)}" y="${q[1].toFixed(1)}" transform="rotate(${a.toFixed(1)} ${q[0].toFixed(1)} ${q[1].toFixed(1)})" text-anchor="middle" dominant-baseline="middle" font-family="Manrope,sans-serif" font-weight="800" font-size="19" fill="${on?'#fff':b?'#F6F6F4':'#8b8f97'}" pointer-events="none">${esc(b?clip(b.name,12):`M${k+1}·${L}`)}</text>`});
  s+=poly(oc(FI),'fill="#FFFFFF" stroke="#DEDED9" stroke-width="2"');
@@ -927,10 +929,13 @@ function mkTables(){AREAS={
  madeira:{t:'Madeira da passarela',a:(WA+WC)/2*WD,d:[['a · lado da grade',WA],['c · lado do público',WC],['d · corte reto',WD],['b · chanfro 22,5°',WB],['Adesivo · a',WA-.008],['Adesivo · c',WC-.012],['Adesivo · altura',WD-.01]],n:'16 peças · ângulos 67,5° e 112,5° · recebe adesivo'},
  grade:{t:'Grade metálica vazada',a:(GI+GO)/2*GD,d:[['Lado da tela',GI],['Lado da madeira',GO],['Profundidade',GD],['Lado inclinado',GB]],n:'16 peças no chão da passarela · sem arte'},
  perfis:{t:'Quadro de perfis do módulo',a:(sO+sI)/2*WK-2*((WA+WC)/2*WD)-2*((GI+GO)/2*GD),d:[['Largura do perfil',.05],['Profundidade do módulo',WK]],n:'Por módulo: 4 bordas + divisão central + divisão grade/madeira'},
+ ...(CARP?{modulo:{t:'Módulo da passarela',a:(sO+sI)/2*WK,d:[['Base maior (público)',sO],['Base menor (tela)',sI],['Profundidade',WK],['Lado inclinado',SL]],n:'Coberto de carpete preto, sem grade · 8 módulos'},
+  madeira:{t:'Arte sobre o carpete',a:(WA+WC)/2*WD,d:[['Lado da tela',WA],['Lado do público',WC],['Profundidade',WD],['Lado inclinado',WB],['Arte · lado da tela',WA-.008],['Arte · lado do público',WC-.012],['Arte · altura',WD-.01]],n:'16 áreas (2 por módulo) · ângulos 67,5° e 112,5°'},
+  carpete:{t:'Carpete da passarela',a:.828427*(FO*FO-FI*FI),d:[['Largura',WK],['Lado externo',sO],['Lado interno',sI]],n:'Carpete preto em toda a passarela, sem grade'}}:{}),
  coluna:{t:'Coluna (estofado)',a:HC*CW,d:[['Altura',HC],['Largura da face',CW],['Adesivo · largura',CSW],['Adesivo · altura',CSH]],n:'17 estofados: 9 internos + 8 externos · área da face'},
  trave:{t:'Trave (estofado)',a:TL*Math.PI*DT,d:[['Comprimento',TL],['Diâmetro',DT],['Circunferência',Math.PI*DT],['Adesivo · comprimento',TLS],['Adesivo · altura',.20]],n:'8 traves · adesivo por dentro e por fora · área da superfície'},
  saia:{t:'Saia do tablado',a:8*sO*H0,d:[['Altura',H0],['Largura por face',sO]],n:'8 faces · sem patrocínio'},
- tela:{t:'Tela da cerca',a:sI*HC,d:[['Largura',sI],['Altura',HC],['Porta (face 1)',1.0],['Tela fixa ao lado da porta',sI-1.0]],n:'8 faces · a porta tem de 0,70 a 1,00 m'}};mkTS()}
+ tela:{t:'Tela da cerca',a:sI*HC,d:[['Largura',sI],['Altura',HC],['Porta (face 1)',1.0],['Tela fixa ao lado da porta',sI-1.0]],n:'8 faces · a porta tem de 0,70 a 1,00 m'}};if(CARP){delete AREAS.grade;delete AREAS.perfis}mkTS()}
 let pickA='lona';
 function renderDet(swap){const A=AREAS[pickA];$('det').classList.toggle('swap',!!swap);
  $('det').innerHTML=`<div class="edk">Área selecionada</div><h3>${A.t}</h3><div class="muted sm">${A.n}</div>
@@ -956,8 +961,9 @@ const DEFS=`<defs><pattern id="hzd" width="8" height="8" patternUnits="userSpace
 // vista de cima
 function vTop(){const sc=98*7.20/FO,o=p=>[500+p[0]*sc,500-p[1]*sc],oc=F=>[0,1,2,3,4,5,6,7].map(k=>o(P(F,k)));let s=`<svg viewBox="0 0 1000 1000">`+DEFS;
  s+=PG(oc(FO),'tablado','#EFEFEC','stroke="#B8B8B2" stroke-width="2"');
- for(let k=0;k<8;k++){s+=PG([pt(k,R0,-hw(R0)),pt(k,R0,hw(R0)),pt(k,R1,hw(R1)),pt(k,R1,-hw(R1))].map(o),'modulo','#DEDED9','stroke="#F6F6F4" stroke-width="2"');
-  [-1,1].forEach(sg=>{const gp=panel(k,R0+PF,R0+.24,sg).map(o),wp=panel(k,R0+.29,R1-PF,sg).map(o);s+=PG(gp,'grade','url(#hzd)')+PG(wp,'madeira','#17191D');
+ for(let k=0;k<8;k++){s+=PG([pt(k,R0,-hw(R0)),pt(k,R0,hw(R0)),pt(k,R1,hw(R1)),pt(k,R1,-hw(R1))].map(o),CARP?'carpete':'modulo',CARP?'#1B1C1F':'#DEDED9','stroke="#F6F6F4" stroke-width="2"');
+  [-1,1].forEach(sg=>{const wp=WP(k,sg).map(o);if(CARP){s+=PG(wp,'madeira','#2A2C30','stroke="#6B7079" stroke-width="1.5" stroke-dasharray="6 5"')+EDGE(wp[0],wp[1],'Arte · lado da tela',WA)+EDGE(wp[3],wp[2],'Arte · lado do público',WC)+EDGE(wp[0],wp[3],'Arte · profundidade',WD);return}
+   const gp=panel(k,R0+PF,R0+.24,sg).map(o);s+=PG(gp,'grade','url(#hzd)')+PG(wp,'madeira','#17191D');
    s+=EDGE(gp[0],gp[1],'Grade · lado da tela',GI)+EDGE(gp[3],gp[2],'Grade · lado da madeira',GO)+EDGE(wp[0],wp[1],'Madeira · a',WA)+EDGE(wp[3],wp[2],'Madeira · c',WC)+EDGE(wp[1],wp[2],'Madeira · b (chanfro)',WB)+EDGE(wp[0],wp[3],'Madeira · d',WD)})}
  s+=PG(oc(FI),'lona','#FFFFFF','stroke="#17191D" stroke-width="3"');
  for(let k=0;k<8;k++)s+=EDGE(o(P(FO,k)),o(P(FO,k+1)),'Lado externo do tablado',sO)+EDGE(o(P(FI,k)),o(P(FI,k+1)),'Lado da lona',sI)+EDGE(o(P(FI,k)),o(P(FO,k)),'Lado inclinado do módulo',SL);
@@ -970,6 +976,8 @@ function vTop(){const sc=98*7.20/FO,o=p=>[500+p[0]*sc,500-p[1]*sc],oc=F=>[0,1,2,
  s+=DIM(o([R0,1.25]),o([R1,1.25]),WK,'Largura da passarela',0,{size:15});
  s+=DIM(o(P(FI,1)),o(P(FO,1)),SL,'Lado inclinado do módulo',0,{size:15,side:1});
  // módulo F5 detalhado
+ if(CARP){const c4=q=>[(q[0][0]+q[1][0]+q[2][0]+q[3][0])/4,(q[0][1]+q[1][1]+q[2][1]+q[3][1])/4];let q=c4(WP(4,-1).map(o));s+=TX(q[0],q[1],`${fm(WA)} / ${fm(WC)}`,{size:13,fill:'#F6F6F4',halo:false});q=c4(WP(4,1).map(o));s+=TX(q[0],q[1],`prof. ${fm(WD)}`,{size:13,fill:'#F6F6F4',halo:false});
+  return s+TX(26,962,'Passarela: carpete preto, sem grade',{anchor:'start',size:15})+TX(26,982,'Tracejado: área de arte sobre o carpete',{anchor:'start',size:14,w:600})+'</svg>'}
  const wA=panel(4,R0+.29,R1-PF,-1).map(o),wB=panel(4,R0+.29,R1-PF,1).map(o),gA=panel(4,R0+PF,R0+.24,-1).map(o),gB=panel(4,R0+PF,R0+.24,1).map(o),c4=q=>[(q[0][0]+q[1][0]+q[2][0]+q[3][0])/4,(q[0][1]+q[1][1]+q[2][1]+q[3][1])/4];
  let q=c4(wA);s+=TX(q[0],q[1],`${fm(WA)} / ${fm(WC)}`,{size:13,fill:'#F6F6F4',halo:false});q=c4(wB);s+=TX(q[0],q[1],`prof. ${fm(WD)}`,{size:13,fill:'#F6F6F4',halo:false});
  q=c4(gA);s+=TX(q[0],q[1],`${fm(GI)} / ${fm(GO)}`,{size:12});q=c4(gB);s+=TX(q[0],q[1],`prof. ${fm(GD)}`,{size:12});
@@ -1011,7 +1019,11 @@ function vInside(){const sc=Math.min(280*2.4438/sI,280*1.820/(YTOP-H0)),X0=500,Y
  s+=DIM(o(-(sI/2+CW/2),1.42),o(-(sI/2-CW/2),1.42),CW,'Coluna · face',0,{size:13});
  return s+'</svg>'}
 // vista da passarela (módulo + peças)
-function vWalk(){const sc=Math.min(250*2.9824/sO,250*.650/WK),X=470,Y=60,o=(r,u)=>[X+u*sc,Y+(r-R0)*sc];let s=`<svg viewBox="0 0 1000 560">`+DEFS;
+function carpMod(sc,X,Y,H){const o=(r,u)=>[X+u*sc,Y+(r-R0)*sc];let s='';const fr=[o(R0,-hw(R0)),o(R0,hw(R0)),o(R1,hw(R1)),o(R1,-hw(R1))];s+=PG(fr,'carpete','#1B1C1F');
+ [-1,1].forEach(sg=>{const w=[[R0+PF,sg*.025],[R0+PF,sg*(hw(R0+PF)-SO)],[R1-PF,sg*(hw(R1-PF)-SO)],[R1-PF,sg*.025]].map(q=>o(...q));s+=PG(w,'madeira','#2A2C30','stroke="#8B8F97" stroke-width="1.5" stroke-dasharray="6 5"')+L2(w[0],w[1],'Arte · lado da tela',WA)+L2(w[3],w[2],'Arte · lado do público',WC)+L2(w[0],w[3],'Arte · profundidade',WD)});
+ s+=DIM(fr[0],fr[1],sI,'Base menor (lado da tela)',-22,{pre:'lado da tela '})+DIM(fr[3],fr[2],sO,'Base maior (lado do público)',22,{pre:'lado do público '})+DIM(fr[3],fr[0],SL,'Lado inclinado',0,{size:15,side:-1})+DIM(fr[1]&&[o(R0,hw(R1))[0]+30,o(R0,0)[1]],[o(R1,hw(R1))[0]+30,o(R1,0)[1]],WK,'Largura da passarela',0,{side:1,size:15});
+ const c=o((R0+R1)/2,-hw((R0+R1)/2)/2);s+=TX(c[0],c[1],'carpete preto',{size:14,fill:'#F6F6F4',halo:false});const c2=o((R0+R1)/2,hw((R0+R1)/2)/2);s+=TX(c2[0],c2[1],`arte ${fm(WA-.008)} / ${fm(WC-.012)} × ${fm(WD-.01)}`,{size:13,fill:'#F6F6F4',halo:false});return s}
+function vWalk(){if(CARP){const sc=Math.min(250*2.9824/sO,330*.650/WK);return`<svg viewBox="0 0 1000 400">`+DEFS+carpMod(sc,470,80)+TX(470,375,'Passarela toda coberta de carpete preto, sem grade. O tracejado marca a área de arte de cada lado do módulo.',{size:15})+'</svg>'}const sc=Math.min(250*2.9824/sO,250*.650/WK),X=470,Y=60,o=(r,u)=>[X+u*sc,Y+(r-R0)*sc];let s=`<svg viewBox="0 0 1000 560">`+DEFS;
  const fr=[o(R0,-hw(R0)),o(R0,hw(R0)),o(R1,hw(R1)),o(R1,-hw(R1))];s+=PG(fr,'perfis','#DEDED9');
  [-1,1].forEach(sg=>{s+=PG([[R0+PF,sg*.025],[R0+PF,sg*(hw(R0+PF)-SO)],[R0+.24,sg*(hw(R0+.24)-SO)],[R0+.24,sg*.025]].map(q=>o(...q)),'grade','url(#hzd)');s+=PG([[R0+.29,sg*.025],[R0+.29,sg*(hw(R0+.29)-SO)],[R1-PF,sg*(hw(R1-PF)-SO)],[R1-PF,sg*.025]].map(q=>o(...q)),'madeira','#17191D')});
  s+=DIM(fr[0],fr[1],sI,'Base menor (lado da tela)',-22,{pre:'lado da tela '})+DIM(fr[3],fr[2],sO,'Base maior (lado do público)',22,{pre:'lado do público '})+DIM(fr[3],fr[0],SL,'Lado inclinado',0,{size:15,side:-1});
@@ -1029,9 +1041,9 @@ function vWalk(){const sc=Math.min(250*2.9824/sO,250*.650/WK),X=470,Y=60,o=(r,u)
  s+=DIM(gp[0],gp[1],GI,'Grade · lado da tela',-20)+DIM(gp[3],gp[2],GO,'Grade · lado da madeira',20)+DIM(gp[1],gp[2],GD,'Grade · profundidade',-20,{size:15})+DIM(gp[3],gp[0],GB,'Grade · lado inclinado',-14,{size:13});
  s+=TX(gx,gy+GD*ws+62,`Perfil de ${fcm(.05)} em todo o quadro do módulo`,{anchor:'start',size:14,w:600});
  return s+'</svg>'}
-const VIEWS2={top:['Vista de cima','Tablado, lona e os 8 módulos. Detalhe das peças no módulo de baixo.',vTop],front:['Vista de frente','Alturas do tablado, colunas e trave, larguras da cerca',vFront],inside:['Vista de dentro','Face 1 por dentro, com a porta, colunas e áreas de adesivo',vInside],walk:['Passarela','Módulo, madeira e grade com todas as medidas',vWalk]};
+const VIEWS2={top:['Vista de cima','Tablado, lona e os 8 módulos. Detalhe das peças no módulo de baixo.',vTop],front:['Vista de frente','Alturas do tablado, colunas e trave, larguras da cerca',vFront],inside:['Vista de dentro','Face 1 por dentro, com a porta, colunas e áreas de adesivo',vInside],walk:['Passarela','Módulo da passarela com todas as medidas',vWalk]};
 function drawMain(swap){const v=VIEWS2[DV];$('dvT').textContent=v[0];$('dvP').textContent=v[1];$('dMain').innerHTML=v[2]()+'<div class="tip"></div>';$('dMain').classList.toggle('swap',!!swap)}
-function drawMod(){const sc=Math.min(250*2.9824/sO,250*.650/WK),X=468,Y=62,o=(r,u)=>[X+u*sc,Y+(r-R0)*sc];let s=`<svg viewBox="0 0 1000 330">`+DEFS;
+function drawMod(){if(CARP){const sc=Math.min(250*2.9824/sO,200*.650/WK);$('dMod').innerHTML=`<svg viewBox="0 0 1000 330">`+DEFS+carpMod(sc,468,62)+'</svg><div class="tip"></div>';return}const sc=Math.min(250*2.9824/sO,250*.650/WK),X=468,Y=62,o=(r,u)=>[X+u*sc,Y+(r-R0)*sc];let s=`<svg viewBox="0 0 1000 330">`+DEFS;
  const fr=[o(R0,-hw(R0)),o(R0,hw(R0)),o(R1,hw(R1)),o(R1,-hw(R1))];s+=PG(fr,'perfis','#DEDED9');
  [-1,1].forEach(sg=>{const g=[[R0+PF,sg*.025],[R0+PF,sg*(hw(R0+PF)-SO)],[R0+.24,sg*(hw(R0+.24)-SO)],[R0+.24,sg*.025]].map(q=>o(...q));s+=PG(g,'grade','url(#hzd)');
   const w=[[R0+.29,sg*.025],[R0+.29,sg*(hw(R0+.29)-SO)],[R1-PF,sg*(hw(R1-PF)-SO)],[R1-PF,sg*.025]].map(q=>o(...q));s+=PG(w,'madeira','#17191D');
@@ -1055,7 +1067,10 @@ function mkTS(){TSECS={oct:['Octógono',[['Tablado · entre faces',FO],['Tablado
  est:['Colunas e traves',[['Coluna · altura',HC],['Coluna · face',CW],['Trave · comprimento',TL],['Trave · diâmetro',DT],['Trave · circunferência',Math.PI*DT],['Porta',1.0,'de 0,70 a 1,00 m']]],
  alt:['Alturas',[['Chão até o tablado',H0],['Tablado até o topo',(YTOP-H0)],['Chão até o topo',YTOP],['Tela',HC]]],
  ade:['Adesivos',[['Coluna',[CSW,CSH],'17 peças'],['Trave',[TLS,.2],'16 peças (2 por trave)'],['Madeira · a / c',[WA-.008,WC-.012],`altura ${fm(WD-.01)} · 16 peças`],['Lona',[(FI+.04),(FI+.04)],'com 2 cm de sangria']]],
- are:['Áreas',Object.values(AREAS).map(a=>[a.t,{a:a.a}])]}}
+ are:['Áreas',Object.values(AREAS).map(a=>[a.t,{a:a.a}])]};
+ if(CARP){TSECS.pas=['Passarela',[['Largura total',WK],['Lado inclinado do módulo',SL],['Base maior do módulo',sO],['Base menor do módulo',sI],['Cobertura',null,'carpete preto, sem grade']]];
+  TSECS.mad=['Arte no carpete',[['Lado da tela',WA],['Lado do público',WC],['Profundidade',WD],['Lado inclinado',WB],['Ângulos',null,'67,5° e 112,5°'],['Quantidade',null,'16 áreas']]];delete TSECS.gra;
+  TSECS.ade[1][2]=['Passarela · arte no carpete',[WA-.008,WC-.012],`altura ${fm(WD-.01)} · 16 peças`]}}
 function renderTable(){$('tsec').innerHTML=Object.entries(TSECS).map(([k,v])=>`<button data-s="${k}" class="${k===TSEC?'on':''}">${v[0]}</button>`).join('');
  $('tbl').innerHTML=`<table><tbody>${TSECS[TSEC][1].map(([l,v,n])=>`<tr><td>${l}${n&&v!=null?`<small>${n}</small>`:''}</td><td>${v&&v.a!=null?fa(v.a):v==null?n:fm(v)}${v!=null&&!(v&&v.a!=null)&&fsub(v)?`<small>${fsub(v)}</small>`:''}</td></tr>`).join('')}</tbody></table>`}
 $('tsec').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){TSEC=b.dataset.s;renderTable()}});
@@ -1073,10 +1088,10 @@ $('dviews').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if
 function setGeo(o){o=o||{};const pp=+o.ponta>0?+o.ponta:7.7934,aa=+o.area>0?+o.area:5.9;
  FO=Math.round(pp*CO*100)/100;FI=Math.min(aa,FO-.3);R0=FI/2;R1=FO/2;WK=R1-R0;H0=+o.h>0?+o.h:.7;HC=+o.colH>0?+o.colH:1.6;CW=+o.colW>0?+o.colW:.22;DT=.22;YTOP=H0+HC+DT;
  sI=FI*Tn;sO=FO*Tn;dO=FO/CO;dI=FI/CO;SL=WK/CO;TL=Math.ceil(sI*100-1e-6)/100;TLS=Math.round((TL-.05)*100)/100;CSW=Math.round((CW-.02)*100)/100;CSH=Math.round((HC-.04)*100)/100;MK=FI/5.9;SC=92*7.2/FO;
- WD=Math.max(.1,WK-.34);WB=WD/CO;GB=GD/CO;WA=hw(R0+.29)-SO-.025;WC=hw(R1-PF)-SO-.025;GI=hw(R0+PF)-SO-.025;GO=hw(R0+PF+GD)-SO-.025;
+ CARP=o.walk==='carpete';WD=CARP?WK-2*PF:Math.max(.1,WK-.34);WB=WD/CO;GB=GD/CO;WA=hw(CARP?R0+PF:R0+.29)-SO-.025;WC=hw(R1-PF)-SO-.025;GI=hw(R0+PF)-SO-.025;GO=hw(R0+PF+GD)-SO-.025;
  CPpos=mid(P(FI,0),P(FI,1),1-1/(FI*Tn));mkTables();posDesc()}
 const cmS=v=>Math.round(v*100);
-function posDesc(){POSBY.LON.d=`Centro da área de luta · arquivo ${cmS(FI)} × ${cmS(FI)} cm`;POS.forEach(p=>{if(p.g==='COL'||p.g==='CE')p.d=p.d.replace(/adesivo .*$/,`adesivo ${cmS(CSW)} × ${cmS(CSH)} cm`);if(p.g==='TRV')p.d=`Estofado cilíndrico · adesivo ${cmS(TLS)} × 20 cm por dentro e por fora`;if(p.g==='MAD')p.d=`Adesivo aprox. ${fm(WA-.008)} / ${fm(WC-.012)} × ${fm(WD-.01)}`})}
+function posDesc(){POSBY.LON.d=`Centro da área de luta · arquivo ${cmS(FI)} × ${cmS(FI)} cm`;POS.forEach(p=>{if(p.g==='COL'||p.g==='CE')p.d=p.d.replace(/adesivo .*$/,`adesivo ${cmS(CSW)} × ${cmS(CSH)} cm`);if(p.g==='TRV')p.d=`Estofado cilíndrico · adesivo ${cmS(TLS)} × 20 cm por dentro e por fora`;if(p.g==='MAD'){p.d=CARP?`Arte sobre o carpete aprox. ${fm(WA-.008)} / ${fm(WC-.012)} × ${fm(WD-.01)}`:`Adesivo aprox. ${fm(WA-.008)} / ${fm(WC-.012)} × ${fm(WD-.01)}`;p.name=p.name.replace(/ · (madeira|lado) /,CARP?' · lado ':' · madeira ')}})}
 setGeo(null);
 
 
@@ -1221,12 +1236,12 @@ function octChk(){const Pp=nf($('oP').value),A=nf($('oA').value),E=nf($('oE').va
  $('oChk').innerHTML=t.join(' ');$('oChk').classList.toggle('warn',warn)}
 ['oP','oA','oE'].forEach(i=>$(i).addEventListener('input',octChk));
 function openOcto(id,back){if(!CAN())return;oEdit=id&&S.lib[id]?id:null;oBack=!!back;const o=oEdit?S.lib[oEdit]:{h:.7};
- $('dOT').textContent=oEdit?'Editar octógono':'Novo octógono';$('oN').value=o.name||'';OFS.forEach(([el,k])=>$(el).value=nf(o[k])?o[k]:'');
+ $('dOT').textContent=oEdit?'Editar octógono':'Novo octógono';$('oN').value=o.name||'';OFS.forEach(([el,k])=>$(el).value=nf(o[k])?o[k]:'');$('oW').value=o.walk==='carpete'?'carpete':'modulo';
  $('oDel').hidden=!oEdit;$('oDel').dataset.c='';$('oDel').textContent='Excluir';$('oMsg').textContent='';octChk();dlg('dO');setTimeout(()=>$('oN').focus(),60)}
 $('dO').addEventListener('close',()=>{if(oBack&&$('pO').value==='__new')fillOctoSel(null);oBack=false});
 $('fO').addEventListener('submit',async e=>{e.preventDefault();const name=clip($('oN').value.trim(),60);if(!name){$('oMsg').textContent='Dê um nome ao octógono.';$('oN').focus();return}
  if(!nf($('oP').value)&&!nf($('oE').value)){$('oMsg').textContent='Informe pelo menos a ponta a ponta ou a aresta.';return}
- const d={kind:'octo',name,created:oEdit?(+S.lib[oEdit].created||Date.now()):Date.now()};OFS.forEach(([el,k])=>{const v=nf($(el).value);if(v&&v<40)d[k]=Math.round(v*1000)/1000});
+ const d={kind:'octo',name,created:oEdit?(+S.lib[oEdit].created||Date.now()):Date.now()};OFS.forEach(([el,k])=>{const v=nf($(el).value);if(v&&v<40)d[k]=Math.round(v*1000)/1000});d.walk=$('oW').value==='carpete'?'carpete':'modulo';
  let id=oEdit;if(!id){const base='octo-'+(name.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,30)||'novo');id=base;let n=2;while(S.lib[id])id=base+'-'+n++}
  $('oSv').disabled=true;try{if(await write('lib/'+id,d)){S.lib[id]=d;const back=oBack;oBack=false;undlg('dO');if(back)fillOctoSel(id);toast(`Octógono "${name}" salvo`);changed()}}finally{$('oSv').disabled=false}});
 $('oDel').onclick=async()=>{const id=oEdit,b=$('oDel');if(!id)return;const used=Object.values(S.events).filter(e=>(e.octo||DEF_OCTO)===id).length;
@@ -1258,9 +1273,9 @@ function showTab(prev){document.body.classList.toggle('home',tab==='projetos');T
 function route(){closeDrawer();if(VIEWLINK){if(tab==='projetos')tab='3d';showTab(tab);return}const prev=tab,h=(location.hash||'#projetos').slice(1);tab=TABS.includes(h)?h:'projetos';if(tab!=='projetos'&&!S.events[S.eid]&&Object.keys(S.events).length)tab='projetos';if(!EDIT()&&(tab==='mapa'||tab==='patrocinadores'))tab='3d';showTab(prev)}
 addEventListener('hashchange',route);addEventListener('pagehide',xflush);addEventListener('visibilitychange',()=>{if(document.hidden)xflush()});new ResizeObserver(placePill).observe($('tabs'));
 $('tabs').addEventListener('click',e=>{const a=e.target.closest('a[data-t]');if(!a||!VIEWLINK)return;e.preventDefault();const prev=tab;tab=a.dataset.t;showTab(prev)});
-function applyGeo(){const o=octoOf(ev()),k=o?JSON.stringify([o.ponta,o.area,o.h,o.colH,o.colW]):'';if(k===GEOK)return;GEOK=k;setGeo(o);
+function applyGeo(){const o=octoOf(ev()),k=o?JSON.stringify([o.ponta,o.area,o.h,o.colH,o.colW,o.walk]):'';if(k===GEOK)return;GEOK=k;setGeo(o);
  if(T3){T3.dispose();T3=null;if(tab==='3d')init3D()}$('dMain').innerHTML='';if(tab==='dimensoes')renderDims();
- const n=$('dNote'),other=!!o&&o.id!==DEF_OCTO;n.hidden=!other;if(other)n.textContent=`Medidas do ${clip(o.name,40)}. A divisão do módulo da passarela (perfis, grade e madeira) usa o padrão Cagetech como referência: confirme com o fabricante.`}
+ const n=$('dNote'),other=!!o&&o.id!==DEF_OCTO;n.hidden=!other;if(other)n.textContent=CARP?`Medidas do ${clip(o.name,40)}. Passarela coberta de carpete preto, sem grade.`:`Medidas do ${clip(o.name,40)}. A divisão do módulo da passarela (perfis, grade e madeira) usa o padrão Cagetech como referência: confirme com o fabricante.`;$('dModP').textContent=CARP?'Carpete preto cobrindo o módulo inteiro, sem grade. Tracejado: área de arte.':'Perfis de 5 cm, grades vazadas e madeiras (desenho da Cagetech)'}
 function renderAll(){applyGeo();{const lk=EDIT();if(lk!==lastEdit){const first=lastEdit===undefined;lastEdit=lk;applyMode();if(!first&&lk&&S.db)subscribeEvent()}}const m=ev();$('evName').textContent=S.eid&&S.events[S.eid]?clip(m.name||'Evento sem nome',80)+(m.date?' · '+clip(m.date,10).split('-').reverse().join('/'):''):(VIEWLINK&&S.db?'Evento não encontrado':'Carregando…');
  const [sold,tot]=cnt('ALL');$('p3n').textContent=`${sold}/${tot} posições atribuídas`;$('p3p').style.width=sold/tot*100+'%';
  $('p3s').textContent=[['Colunas','COLS'],['Traves','TRV'],['Passarela','MAD']].map(([l,g])=>{const [a,t]=cnt(g);return`${l} ${a}/${t}`}).join(' · ');
@@ -1892,10 +1907,11 @@ function init3D(){if(T3||!window.THREE)return;T3={painters:[],showCode:false};co
   g.save();g.beginPath();g.arc(S2/2,S2/2,170,0,7);g.fillStyle='#0a0a0b';g.fill();g.clip();g.translate(S2/2,S2/2);g.rotate(lonaRot()*Math.PI/180);drawSticker(g,-150,-80,300,160,{code:'LON',nMax:1,showCode:T3.showCode,kind:'lona'});g.restore()});
  reg(flat([0,1,2,3,4,5,6,7].map(k=>P(FI,k)),H0+.004,std(0xffffff,{map:lt,roughness:.95,bumpMap:fabric,bumpScale:.006}),p=>[(p[0]+RL)/(2*RL),(p[1]+RL)/(2*RL)]),'LON');
  const gt0=canvasTex(64,64,(g)=>{g.fillStyle='#8e9298';g.fillRect(0,0,64,64);g.fillStyle='#1d1f22';for(let i=0;i<4;i++)g.fillRect(i*16+5,0,6,64)},true);
- const prof=std(0xc3c7cc,{metalness:.75,roughness:.32});
- for(let k=0;k<8;k++){const n=faceN(k);flat([pt(k,R0,-hw(R0)),pt(k,R0,hw(R0)),pt(k,R1,hw(R1)),pt(k,R1,-hw(R1))],H0+.002,prof);
-  ['A','B'].forEach((L,i)=>{const s=i?1:-1,gp=panel(k,R0+PF,R0+PF+.19,s),t=gt0.clone();t.needsUpdate=true;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(22,1);flat(gp,H0+.006,std(0xffffff,{map:t,metalness:.55,roughness:.45}),faceUV(gp,n));
-   const code=`M${p2(k+1)}-M${L}`,wp=panel(k,R0+.29,R1-PF,s),wt=painter(834,Math.max(110,Math.round(834*WD/WC)),(g,w,h)=>{if(!T3.showCode&&!brandOf(code))grainDraw(g,w,h,true);else drawSticker(g,0,0,w,h,{code,nMax:2,showCode:T3.showCode,kind:'w'})});
+ const prof=std(0xc3c7cc,{metalness:.75,roughness:.32});const carpM=std(0x1b1c1f,{roughness:1,bumpMap:fabric,bumpScale:.01});
+ for(let k=0;k<8;k++){const n=faceN(k);if(!CARP)flat([pt(k,R0,-hw(R0)),pt(k,R0,hw(R0)),pt(k,R1,hw(R1)),pt(k,R1,-hw(R1))],H0+.002,prof);
+  if(CARP)flat([pt(k,R0,-hw(R0)),pt(k,R0,hw(R0)),pt(k,R1,hw(R1)),pt(k,R1,-hw(R1))],H0+.004,carpM);
+  ['A','B'].forEach((L,i)=>{const s=i?1:-1;if(!CARP){const gp=panel(k,R0+PF,R0+PF+.19,s),t=gt0.clone();t.needsUpdate=true;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(22,1);flat(gp,H0+.006,std(0xffffff,{map:t,metalness:.55,roughness:.45}),faceUV(gp,n))}
+   const code=`M${p2(k+1)}-M${L}`,wp=WP(k,s),wt=painter(834,Math.max(110,Math.round(834*WD/WC)),(g,w,h)=>{if(!T3.showCode&&!brandOf(code)){if(CARP){g.fillStyle='#1B1C1F';g.fillRect(0,0,w,h)}else grainDraw(g,w,h,true)}else drawSticker(g,0,0,w,h,{code,nMax:2,showCode:T3.showCode,kind:'w'})});
    reg(flat(wp,H0+.006,std(0xffffff,{map:wt,roughness:.55,bumpMap:woodBump,bumpScale:.008}),faceUV(wp,n)),code)})}
  const steel=std(0x3d4046,{metalness:.8,roughness:.35});
  const pipe=(a,b,r)=>{const A=new THREE.Vector3(...a),B=new THREE.Vector3(...b);const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,A.distanceTo(B),14),steel);m.position.copy(A).add(B).multiplyScalar(.5);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),B.clone().sub(A).normalize());m.castShadow=true;scene.add(m)};
